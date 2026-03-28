@@ -1,0 +1,136 @@
+<div class="container mt-4">
+
+  
+  <h2 class="text-center mb-4">Blog Content Management System</h2>
+
+
+  <div class="card shadow mb-4">
+    <div class="card-header bg-primary text-white">
+      {{ isEdit ? 'Edit Blog Post' : 'Create Blog Post' }}
+    </div>
+
+    <div class="card-body">
+      <form (ngSubmit)="onSubmit()" #blogForm="ngForm">
+
+        <div class="row">
+
+        
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Title</label>
+            <input type="text" class="form-control"
+                   [(ngModel)]="user.title" name="title" required />
+          </div>
+
+    
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Category</label>
+            <select class="form-select"
+                    [(ngModel)]="user.category" name="category" required>
+              <option value="">Select Category</option>
+              <option value="tech">Technology</option>
+              <option value="health">Health</option>
+              <option value="travel">Travel</option>
+            </select>
+          </div>
+
+    
+          <div class="col-12 mb-3">
+            <label class="form-label">Content</label>
+            <textarea class="form-control" rows="4"
+                      [(ngModel)]="user.content" name="content" required></textarea>
+          </div>
+
+        
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Author Name</label>
+            <input type="text" class="form-control"
+                   [(ngModel)]="user.author" name="author" />
+          </div>
+
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Publish Date</label>
+            <input type="date" class="form-control"
+                   [(ngModel)]="user.publishDate" name="publishDate" />
+          </div>
+
+        
+          <div class="col-12 mb-3">
+            <label class="form-label">Tags</label>
+            <input type="text" class="form-control"
+                   name="tags"
+                   placeholder="Enter tags separated by commas" />
+          </div>
+
+        </div>
+
+    
+        <div class="text-end">
+          <button class="btn btn-success">
+            {{ isEdit ? 'Update Post' : 'Add Post' }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <div class="card shadow">
+    <div class="card-header bg-dark text-white">
+      Blog Posts List
+    </div>
+
+    <div class="card-body table-responsive">
+      <table class="table table-bordered table-hover align-middle text-center">
+
+        <thead class="table-light">
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>Publish Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let post of users">
+
+            <td>{{ post.title }}</td>
+            <td>{{ post.author }}</td>
+            <td>
+              <span class="badge bg-info text-dark">
+                {{ post.category }}
+              </span>
+            </td>
+
+            <td>{{ post.publishDate | date:'mediumDate' }}</td>
+
+            <td>
+              <span class="badge"
+                    [ngClass]="post.status === 'published' ? 'bg-success' : 'bg-secondary'">
+                {{ post.status || 'draft' }}
+              </span>
+            </td>
+
+            <td>
+              <button class="btn btn-sm btn-warning me-2"
+                      (click)="onEdit(post._id)">
+                Edit
+              </button>
+
+              <button class="btn btn-sm btn-danger"
+                      (click)="onDelete(post._id)">
+                Delete
+              </button>
+            </td>
+
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+  </div>
+
+</div>
